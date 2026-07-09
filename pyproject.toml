@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytoolkit"
+dynamic = ["version"]
+description = "Personal reusable utilities"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pytoolkit*"]
+
+[tool.setuptools_scm]
