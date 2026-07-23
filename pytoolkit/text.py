@@ -1,10 +1,14 @@
 # mytoolkit/text.py
 from pathlib import Path
 
-def load_template(relative_path: str) -> str:
-    path = Path.cwd() / relative_path
+def load_template(path) -> str:
+    """Load a template. Relative paths resolve against the current
+    working directory; absolute paths are used as-is."""
+    path = Path(path)
+    if not path.is_absolute():
+        path = Path.cwd() / path
     if not path.exists():
-        raise FileNotFoundError(f"Template not found at '{path}' (resolved from cwd '{Path.cwd()}')")
+        raise FileNotFoundError(f"Template not found at '{path}'.")
     return path.read_text(encoding="utf-8")
 
 def insert_vars(template: str, variables: dict) -> str:
